@@ -1,0 +1,32 @@
+name: Student Management CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Project Files
+        run: |
+          test -f css/style.css
+          test -f style.css
+          echo "All project files are available."
+
+      - name: CI Completed
+        run: echo "Student Management CI completed successfully!"
